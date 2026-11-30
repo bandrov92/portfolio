@@ -1,0 +1,24 @@
+# Files Wrangler must NOT upload as public static assets.
+# wrangler.jsonc serves the repository root ("."), so anything not listed
+# here is reachable at https://bandaralasmari.com/<path>.
+# Syntax: .gitignore. Check this list before adding any non-public file to the root.
+
+# Dotfiles and dot-directories at any depth: .git/, .github/, .claude/,
+# .gitignore, .nojekyll, .assetsignore, and any secrets file written by CI.
+# (If /.well-known/ is ever needed, re-include it with: !.well-known/)
+.*
+
+# Internal documentation (AGENTS.md, IDENTITY.md, PROJECT_STATUS.md, CLAUDE.md, DEPLOYMENT.md, docs/)
+*.md
+docs/
+
+# Worker source and configuration
+src/
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+
+# Local tooling
+node_modules/
+package.json
+package-lock.json
