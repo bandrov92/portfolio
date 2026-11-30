@@ -74,7 +74,10 @@
     <img id="exLogoLight" class="exhibition-logo is-light" alt="">
     <div>
       <p class="lead page-block" id="exText"></p>
-      <a id="exLink" class="exhibition-link" href="" target="_blank" rel="noopener noreferrer"></a>
+      <div class="exhibition-links">
+        <a id="exEvidenceLink" class="btn btn-ghost exhibition-evidence" href="" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+        <a id="exLink" class="exhibition-link" href="" target="_blank" rel="noopener noreferrer"></a>
+      </div>
     </div>
   </div>
   <a id="exPosterLink" class="exhibition-poster" href="" target="_blank" rel="noopener noreferrer">
@@ -301,8 +304,9 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       methodology: "منهجية التطوير",
       fieldValidation: "التحقق الميداني",
       literature: "قراءات ومراجع ذات صلة",
-      exhibition: "التأهل للمسابقة والمعرض",
-      exhibitionLink: "الموقع الرسمي"
+      exhibition: "المشاركة في المسابقة والمعرض",
+      exhibitionLink: "الموقع الرسمي للمسابقة",
+      exhibitionEvidence: "فهرس الشواهد"
     } : {
       overview: "Overview",
       role: "My Role",
@@ -317,8 +321,9 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       methodology: "Development Approach",
       fieldValidation: "Field Validation",
       literature: "Related Literature",
-      exhibition: "Qualification for the competition and exhibition",
-      exhibitionLink: "Official website"
+      exhibition: "Competition and exhibition participation",
+      exhibitionLink: "Official competition website",
+      exhibitionEvidence: "Evidence index"
     };
     const pickList = (obj, key)=>{
       const primary = obj?.[key + (isAr ? "_ar" : "_en")];
@@ -359,8 +364,9 @@ window.addEventListener("DOMContentLoaded", async ()=>{
     const exhibitionLogoDark = caseData.exhibition_logo_dark || "";
     const exhibitionLogoLight = caseData.exhibition_logo_light || "";
     const exhibitionUrl = caseData.exhibition_url || "";
+    const exhibitionEvidenceUrl = (caseData.exhibition_evidence_url || "").trim();
     const exhibitionPoster = (caseData.exhibition_poster || "").trim();
-    const hasExhibition = !!(exhibitionText || exhibitionLogoDark || exhibitionLogoLight || exhibitionPoster);
+    const hasExhibition = !!(exhibitionText || exhibitionLogoDark || exhibitionLogoLight || exhibitionPoster || exhibitionEvidenceUrl);
 
     const isExtended = !!(overviewText || challengeIntro || challengeClosing || challengeItems.length || solutionItems.length || methodologyText || fieldValidationText || roleItems.length || competencies.length || outputItems.length || keyTakeaway || tags.length || alignmentPositioning || alignmentItems.length || alignmentNote || alignmentRefs.length || literatureItems.length || hasExhibition);
 
@@ -414,6 +420,18 @@ window.addEventListener("DOMContentLoaded", async ()=>{
         exLink.removeAttribute("href");
         exLink.textContent = "";
         exLink.style.display = "none";
+      }
+      const exEvidenceLink = document.getElementById("exEvidenceLink");
+      if(exhibitionEvidenceUrl){
+        exEvidenceLink.href = exhibitionEvidenceUrl;
+        exEvidenceLink.textContent = extLabels.exhibitionEvidence;
+        exEvidenceLink.setAttribute("aria-label", exEvidenceLink.textContent + (isAr ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"));
+        exEvidenceLink.style.display = "";
+      }else{
+        exEvidenceLink.removeAttribute("href");
+        exEvidenceLink.removeAttribute("aria-label");
+        exEvidenceLink.textContent = "";
+        exEvidenceLink.style.display = "none";
       }
       const exPosterLink = document.getElementById("exPosterLink");
       const exPoster = document.getElementById("exPoster");
