@@ -78,6 +78,7 @@ collections:
           - {label: "شعار المسابقة للوضع الداكن (اختياري)", name: "exhibition_logo_light", widget: "image", required: false, default: "", hint: "النسخة الفاتحة من الشعار، تظهر على الخلفية الداكنة", media_folder: "/assets/images/projects", public_folder: "/assets/images/projects"}
           - {label: "رابط المسابقة (اختياري)", name: "exhibition_url", widget: "string", required: false, default: ""}
           - {label: "رابط فهرس الشواهد (اختياري)", name: "exhibition_evidence_url", widget: "string", required: false, default: "", hint: "يظهر زراً بعنوان «فهرس الشواهد» / Evidence index داخل قسم المسابقة"}
+          - {label: "صورة الميدالية (اختياري)", name: "exhibition_medal_image", widget: "image", required: false, default: "", media_folder: "/assets/images/projects", public_folder: "/assets/images/projects"}
           - {label: "الملصق العلمي (اختياري، يُضاف بعد انطلاق المعرض)", name: "exhibition_poster", widget: "image", required: false, default: "", media_folder: "/assets/images/projects", public_folder: "/assets/images/projects"}
           - label: "بنود التحدي (عربي، بديل موسّع عن حقل التحدي أعلاه)"
             name: "challenge_items_ar"

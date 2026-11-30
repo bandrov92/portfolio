@@ -80,6 +80,10 @@
       </div>
     </div>
   </div>
+  <figure id="exMedal" class="exhibition-medal" style="display:none">
+    <img id="exMedalImg" alt="" width="693" height="720" loading="lazy" decoding="async">
+    <figcaption id="exMedalCaption"></figcaption>
+  </figure>
   <a id="exPosterLink" class="exhibition-poster" href="" target="_blank" rel="noopener noreferrer">
     <img id="exPoster" alt="">
   </a>
@@ -306,7 +310,8 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       literature: "قراءات ومراجع ذات صلة",
       exhibition: "المشاركة في المسابقة والمعرض",
       exhibitionLink: "الموقع الرسمي للمسابقة",
-      exhibitionEvidence: "فهرس الشواهد"
+      exhibitionEvidence: "فهرس الشواهد",
+      exhibitionMedal: "الميدالية الذهبية لمِتريفا في مسابقة ومعرض سيف 2026"
     } : {
       overview: "Overview",
       role: "My Role",
@@ -323,7 +328,8 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       literature: "Related Literature",
       exhibition: "Competition and exhibition participation",
       exhibitionLink: "Official competition website",
-      exhibitionEvidence: "Evidence index"
+      exhibitionEvidence: "Evidence index",
+      exhibitionMedal: "METRIVA's gold medal at SAIF 2026"
     };
     const pickList = (obj, key)=>{
       const primary = obj?.[key + (isAr ? "_ar" : "_en")];
@@ -365,8 +371,9 @@ window.addEventListener("DOMContentLoaded", async ()=>{
     const exhibitionLogoLight = caseData.exhibition_logo_light || "";
     const exhibitionUrl = caseData.exhibition_url || "";
     const exhibitionEvidenceUrl = (caseData.exhibition_evidence_url || "").trim();
+    const exhibitionMedal = (caseData.exhibition_medal_image || "").trim();
     const exhibitionPoster = (caseData.exhibition_poster || "").trim();
-    const hasExhibition = !!(exhibitionText || exhibitionLogoDark || exhibitionLogoLight || exhibitionPoster || exhibitionEvidenceUrl);
+    const hasExhibition = !!(exhibitionText || exhibitionLogoDark || exhibitionLogoLight || exhibitionPoster || exhibitionEvidenceUrl || exhibitionMedal);
 
     const isExtended = !!(overviewText || challengeIntro || challengeClosing || challengeItems.length || solutionItems.length || methodologyText || fieldValidationText || roleItems.length || competencies.length || outputItems.length || keyTakeaway || tags.length || alignmentPositioning || alignmentItems.length || alignmentNote || alignmentRefs.length || literatureItems.length || hasExhibition);
 
@@ -432,6 +439,18 @@ window.addEventListener("DOMContentLoaded", async ()=>{
         exEvidenceLink.removeAttribute("aria-label");
         exEvidenceLink.textContent = "";
         exEvidenceLink.style.display = "none";
+      }
+      const exMedal = document.getElementById("exMedal");
+      const exMedalImg = document.getElementById("exMedalImg");
+      if(exhibitionMedal){
+        exMedalImg.src = exhibitionMedal;
+        exMedalImg.alt = extLabels.exhibitionMedal;
+        document.getElementById("exMedalCaption").textContent = extLabels.exhibitionMedal;
+        exMedal.style.display = "";
+      }else{
+        exMedalImg.removeAttribute("src");
+        exMedalImg.alt = "";
+        exMedal.style.display = "none";
       }
       const exPosterLink = document.getElementById("exPosterLink");
       const exPoster = document.getElementById("exPoster");

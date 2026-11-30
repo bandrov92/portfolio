@@ -55,6 +55,16 @@ html[data-theme="dark"] .exhibition-logo.is-light{display:block}
 .exhibition-link{
   display:inline-block; color:var(--gold); font-weight:500;
 }
+.exhibition-medal{
+  margin:28px 0 0; max-width:220px;
+}
+.exhibition-medal img{
+  display:block; width:100%; height:auto;
+  border:1px solid var(--line); border-radius:var(--r); background:var(--surface);
+}
+.exhibition-medal figcaption{
+  margin-top:10px; font-size:.875rem; line-height:1.6; color:var(--ink-2);
+}
 .exhibition-poster{
   display:block; margin-top:28px; max-width:420px;
 }
