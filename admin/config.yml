@@ -4,6 +4,7 @@ backend:
   branch: master
   base_url: https://bandaralasmari.com
   auth_endpoint: api/auth
+  auth_scope: public_repo
 
 media_folder: "assets/images"
 public_folder: "/assets/images"

@@ -180,7 +180,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
   const slug = new URLSearchParams(location.search).get("slug");
   let project = null;
   let projectLoadFailed = false;
-  if(slug){
+  if(slug && /^[a-z0-9-]{1,80}$/.test(slug)){
     try{
       const res = await fetch("data/projects/" + slug + ".json", { cache: "no-store" });
       project = res.ok ? await res.json() : null;
