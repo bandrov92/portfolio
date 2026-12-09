@@ -55,16 +55,6 @@ html[data-theme="dark"] .exhibition-logo.is-light{display:block}
 .exhibition-link{
   display:inline-block; color:var(--gold); font-weight:500;
 }
-.exhibition-medal{
-  margin:28px 0 0; max-width:220px;
-}
-.exhibition-medal img{
-  display:block; width:100%; height:auto;
-  border:1px solid var(--line); border-radius:var(--r); background:var(--surface);
-}
-.exhibition-medal figcaption{
-  margin-top:10px; font-size:.875rem; line-height:1.6; color:var(--ink-2);
-}
 .exhibition-poster{
   display:block; margin-top:28px; max-width:420px;
 }
@@ -74,6 +64,121 @@ html[data-theme="dark"] .exhibition-logo.is-light{display:block}
 }
 @media (max-width:720px){
   .exhibition-row{flex-direction:column; align-items:flex-start}
+}
+
+/* ===== Project page: organiser band, recognition, paired columns, reference details ===== */
+.hero.hero-page.has-band{padding-top:96px}
+.proj-band{
+  position:relative; width:100%; max-width:920px; margin:0 auto 36px;
+  border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+  background:#6cb9c9; box-shadow:var(--shadow);
+}
+.proj-band img{display:block; width:100%; height:auto}
+html[data-theme="dark"] .proj-band{filter:brightness(.86); border-color:transparent}
+.proj-band img + img{border-top:1px solid rgba(255,255,255,.28)}
+
+section.proj-sec{padding-block:clamp(48px,7vh,80px)}
+section.proj-sec + section.proj-sec{border-top:1px solid var(--line)}
+.proj-sec h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+
+.recognition.has-media{
+  display:grid; gap:clamp(28px,5vw,64px); align-items:center;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+}
+.recognition .exhibition-row{gap:20px; align-items:flex-start}
+.recognition .exhibition-logo{height:72px}
+.recognition .lead{font-size:.98rem}
+.recognition-media{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:end}
+.recognition-media.is-single{grid-template-columns:minmax(0,320px)}
+.exhibition-figure{margin:0}
+.exhibition-figure img{
+  display:block; width:100%; height:auto;
+  border:1px solid var(--line); border-radius:calc(var(--r) - 6px);
+  background:var(--surface); box-shadow:var(--shadow);
+}
+.exhibition-figure figcaption{margin-top:10px; font-size:.84rem; line-height:1.6; color:var(--ink-2)}
+.recognition .exhibition-poster{grid-column:1 / -1}
+
+.milestones{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:0}
+.milestones li{
+  position:relative; display:grid; gap:2px;
+  padding-block:10px; padding-inline-start:26px;
+  border-inline-start:1px solid var(--line);
+}
+.milestones li::before{
+  content:""; position:absolute; inset-inline-start:-5px; top:19px;
+  width:9px; height:9px; border-radius:50%; background:var(--gold);
+  box-shadow:0 0 0 4px var(--bg);
+}
+.milestone-date{font-family:var(--head); font-size:.78rem; color:var(--ink-3); letter-spacing:.02em}
+.milestone-text{font-family:var(--head); font-weight:600; color:var(--ink); font-size:1rem; line-height:1.55}
+
+.ambition-quote{
+  margin:28px 0 0; max-width:30ch;
+  font-family:var(--display-ar); font-weight:700; color:var(--ink);
+  font-size:clamp(1.35rem,2.6vw,1.9rem); line-height:1.6;
+  padding-inline-start:22px; border-inline-start:3px solid var(--gold);
+}
+html[lang="en"] .ambition-quote{font-family:var(--display-en); font-weight:600; max-width:36ch}
+
+.proj-pair{display:grid; gap:clamp(32px,5vw,64px); grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start}
+.proj-pair.is-single{grid-template-columns:minmax(0,1fr)}
+.proj-col h2{font-size:clamp(1.45rem,2.4vw,1.9rem); margin-top:0}
+.col-intro,.col-text{color:var(--ink-2); font-size:.96rem}
+.col-intro{margin-top:4px}
+
+.case-bullets.is-compact, .role-list.is-compact{margin-top:16px; gap:0}
+.case-bullets.is-compact li, .role-list.is-compact li{
+  border:0; border-bottom:1px solid var(--line); border-radius:0;
+  background:none; box-shadow:none;
+  padding:10px 0; padding-inline-start:26px; font-size:.95rem; line-height:1.7;
+}
+.case-bullets.is-compact li:last-child, .role-list.is-compact li:last-child{border-bottom:0}
+.case-bullets.is-compact li::before{inset-inline-start:4px; top:10px}
+.case-bullets.is-check li::before{content:"✓"; font-size:.85rem}
+.role-list.is-compact li{padding-inline-start:34px}
+.role-list.is-compact li::before{inset-inline-start:0; top:12px}
+.refs-list li{font-size:.88rem; overflow-wrap:anywhere}
+
+.proj-details{margin-top:22px; border-top:1px solid var(--line)}
+.proj-details details{border-bottom:1px solid var(--line)}
+.proj-details summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:18px 4px; font-family:var(--head); font-weight:600; font-size:1.02rem; color:var(--ink);
+}
+.proj-details summary::-webkit-details-marker{display:none}
+.proj-details summary::after{
+  content:"+"; flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+  display:grid; place-items:center; border:1px solid var(--line); color:var(--gold); font-weight:500;
+}
+.proj-details details[open] summary::after{content:"−"}
+.proj-details summary:hover{color:var(--gold)}
+.proj-details summary:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px}
+.proj-details details > :not(summary){margin-inline:4px}
+.proj-details details[open]{padding-bottom:22px}
+.proj-details .chips{margin-top:14px}
+.proj-details h3{margin-top:18px; font-size:1rem}
+.details-grid{margin-top:6px; gap:14px}
+.details-grid .card{padding:20px 20px; box-shadow:none}
+.details-grid .card h3{font-size:1rem}
+
+.tags-block{margin-top:36px}
+#secLessons[style*="none"] + .tags-block{margin-top:0}
+.tags-title{font-size:.95rem; color:var(--ink-2); font-weight:600}
+.tags-block .tags-row{margin-top:12px}
+
+@media (max-width:980px){
+  .hero.hero-page.has-band{padding-top:112px}
+}
+@media (max-width:860px){
+  .recognition.has-media, .proj-pair{grid-template-columns:minmax(0,1fr)}
+  .recognition-media{max-width:520px}
+}
+@media (max-width:480px){
+  .proj-band{margin-bottom:24px; border-radius:14px}
+  .hero.has-band .proj-logo{height:64px; margin-bottom:14px}
+  .hero.has-band #projQuickFacts{gap:8px}
+  .hero.has-band #projQuickFacts .chip{font-size:.76rem; padding:5px 12px}
 }
 
 .copy-clamp{
