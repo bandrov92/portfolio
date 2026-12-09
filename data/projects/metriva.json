@@ -60,7 +60,20 @@
     "exhibition_logo_light": "assets/images/projects/saif-logo-light.svg",
     "exhibition_url": "https://saifair.sa/",
     "exhibition_evidence_url": "https://metriva-saif2026.netlify.app/",
-    "exhibition_medal_image": "assets/images/projects/saif-2026-medal.jpg",
+    "exhibition_header_image": "assets/images/projects/saif-2026-header.webp",
+    "exhibition_partners_image": "assets/images/projects/saif-2026-partners.webp",
+    "exhibition_medal_image": "assets/images/projects/saif-2026-medal.webp",
+    "exhibition_card_image": "assets/images/projects/saif-2026-finalist-card.webp",
+    "exhibition_milestones_ar": [
+      {"date": "24–26 نوفمبر 2026", "text": "التأهل إلى نهائيات سيف 2026 في الرياض"},
+      {"date": "نوفمبر 2026", "text": "ميدالية ذهبية في سيف 2026"},
+      {"date": "", "text": "التأهل ضمن أفضل 25 مشروعاً في طويق"}
+    ],
+    "exhibition_milestones_en": [
+      {"date": "24–26 November 2026", "text": "Finalist at SAIF 2026, Riyadh"},
+      {"date": "November 2026", "text": "Gold medal at SAIF 2026"},
+      {"date": "", "text": "Qualified among the top 25 projects at Tuwaiq"}
+    ],
     "exhibition_poster": "",
     "challenge_items_ar": [
       "تشتت البيانات بين سجلات ورقية وملفات إلكترونية متعددة غير مرتبطة ببعضها.",

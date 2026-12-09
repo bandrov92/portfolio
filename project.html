@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20260909-1">
-<link rel="stylesheet" href="css/pages.css?v=20261109-1">
+<link rel="stylesheet" href="css/pages.css?v=20261209-1">
 </head>
 <body class="inner">
 
@@ -34,6 +34,10 @@
 
 <section class="hero hero-page" id="hero">
   <div class="hero-mesh"></div>
+  <figure class="proj-band" id="projBand" style="display:none">
+    <img id="projBandHeader" src="" alt="" width="1200" height="330" fetchpriority="high" decoding="async">
+    <img id="projBandPartners" src="" alt="" width="1545" height="174" decoding="async">
+  </figure>
   <img id="projLogo" class="proj-logo" src="" alt="" style="display:none">
   <span class="eyebrow" data-i18n="s_proj">الأعمال</span>
   <h1 class="display" id="projTitle"></h1>
@@ -60,118 +64,127 @@
   <blockquote class="case-lesson" id="caseLesson"></blockquote>
 </section>
 
-<section class="reveal in" id="secOverview" style="display:none">
-  <span class="eyebrow" id="ovEyebrow"></span>
-  <h2 class="display" id="ovTitle"></h2>
-  <p class="lead page-block" id="ovText"></p>
-</section>
-
-<section class="reveal in" id="secExhibition" style="display:none">
-  <span class="eyebrow" id="exEyebrow"></span>
-  <h2 class="display" id="exTitle"></h2>
-  <div class="exhibition-row">
-    <img id="exLogoDark" class="exhibition-logo is-dark" alt="">
-    <img id="exLogoLight" class="exhibition-logo is-light" alt="">
-    <div>
-      <p class="lead page-block" id="exText"></p>
-      <div class="exhibition-links">
-        <a id="exEvidenceLink" class="btn btn-ghost exhibition-evidence" href="" target="_blank" rel="noopener noreferrer" style="display:none"></a>
-        <a id="exLink" class="exhibition-link" href="" target="_blank" rel="noopener noreferrer"></a>
-      </div>
+<section class="reveal in proj-sec recognition" id="secExhibition" style="display:none">
+  <div class="recognition-text">
+    <span class="eyebrow" id="exEyebrow"></span>
+    <h2 class="display" id="exTitle"></h2>
+    <div class="exhibition-row">
+      <img id="exLogoDark" class="exhibition-logo is-dark" alt="">
+      <img id="exLogoLight" class="exhibition-logo is-light" alt="">
+      <p class="lead" id="exText"></p>
+    </div>
+    <ol class="milestones" id="exMilestones" style="display:none"></ol>
+    <div class="exhibition-links">
+      <a id="exEvidenceLink" class="btn btn-ghost exhibition-evidence" href="" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+      <a id="exLink" class="exhibition-link" href="" target="_blank" rel="noopener noreferrer"></a>
     </div>
   </div>
-  <figure id="exMedal" class="exhibition-medal" style="display:none">
-    <img id="exMedalImg" alt="" width="693" height="720" loading="lazy" decoding="async">
-    <figcaption id="exMedalCaption"></figcaption>
-  </figure>
+  <div class="recognition-media">
+    <figure id="exMedal" class="exhibition-figure" style="display:none">
+      <img id="exMedalImg" alt="" width="693" height="720" loading="lazy" decoding="async">
+      <figcaption id="exMedalCaption"></figcaption>
+    </figure>
+    <figure id="exCard" class="exhibition-figure" style="display:none">
+      <img id="exCardImg" alt="" width="767" height="966" loading="lazy" decoding="async">
+      <figcaption id="exCardCaption"></figcaption>
+    </figure>
+  </div>
   <a id="exPosterLink" class="exhibition-poster" href="" target="_blank" rel="noopener noreferrer">
     <img id="exPoster" alt="">
   </a>
 </section>
 
-<section class="reveal in" id="secChallenge" style="display:none">
-  <span class="eyebrow" id="chEyebrow"></span>
-  <h2 class="display" id="chTitle"></h2>
-  <p class="lead page-block" id="chIntro"></p>
-  <ul class="case-bullets" id="chList"></ul>
-  <p class="case-disclosure" id="chClosing"></p>
+<section class="reveal in proj-sec" id="secOverview" style="display:none">
+  <span class="eyebrow" id="ovEyebrow"></span>
+  <h2 class="display" id="ovTitle"></h2>
+  <p class="lead page-block" id="ovText"></p>
+  <blockquote class="ambition-quote" id="ovQuote" style="display:none"></blockquote>
 </section>
 
-<section class="reveal in" id="secSolution" style="display:none">
-  <span class="eyebrow" id="soEyebrow"></span>
-  <h2 class="display" id="soTitle"></h2>
-  <ul class="case-bullets" id="soList"></ul>
+<section class="reveal in proj-sec proj-pair" id="grpProblem" style="display:none">
+  <div class="proj-col" id="secChallenge" style="display:none">
+    <span class="eyebrow" id="chEyebrow"></span>
+    <h2 class="display" id="chTitle"></h2>
+    <p class="page-block col-intro" id="chIntro"></p>
+    <ul class="case-bullets is-compact" id="chList"></ul>
+    <p class="case-disclosure" id="chClosing"></p>
+  </div>
+  <div class="proj-col" id="secSolution" style="display:none">
+    <span class="eyebrow" id="soEyebrow"></span>
+    <h2 class="display" id="soTitle"></h2>
+    <ul class="case-bullets is-compact is-check" id="soList"></ul>
+  </div>
 </section>
 
-<section class="reveal in" id="secMethodology" style="display:none">
-  <span class="eyebrow" id="meEyebrow"></span>
-  <h2 class="display" id="meTitle"></h2>
-  <p class="lead page-block" id="meText"></p>
+<section class="reveal in proj-sec proj-pair" id="grpMethod" style="display:none">
+  <div class="proj-col" id="secMethodology" style="display:none">
+    <span class="eyebrow" id="meEyebrow"></span>
+    <h2 class="display" id="meTitle"></h2>
+    <p class="page-block col-text" id="meText"></p>
+  </div>
+  <div class="proj-col" id="secFieldValidation" style="display:none">
+    <span class="eyebrow" id="fvEyebrow"></span>
+    <h2 class="display" id="fvTitle"></h2>
+    <p class="page-block col-text" id="fvText"></p>
+  </div>
 </section>
 
-<section class="reveal in" id="secFieldValidation" style="display:none">
-  <span class="eyebrow" id="fvEyebrow"></span>
-  <h2 class="display" id="fvTitle"></h2>
-  <p class="lead page-block" id="fvText"></p>
+<section class="reveal in proj-sec proj-pair" id="grpRole" style="display:none">
+  <div class="proj-col" id="secRole" style="display:none">
+    <span class="eyebrow" id="roEyebrow"></span>
+    <h2 class="display" id="roTitle"></h2>
+    <ul class="role-list is-compact" id="roList"></ul>
+  </div>
+  <div class="proj-col" id="secOutputs" style="display:none">
+    <span class="eyebrow" id="ouEyebrow"></span>
+    <h2 class="display" id="ouTitle"></h2>
+    <ul class="case-bullets is-compact is-check" id="ouList"></ul>
+  </div>
 </section>
 
-<section class="reveal in" id="secBoundaries" style="display:none">
-  <span class="eyebrow" id="bnEyebrow"></span>
-  <h2 class="display" id="bnTitle"></h2>
-  <ul class="case-bullets" id="bnList"></ul>
+<section class="reveal in proj-sec" id="grpDetails" style="display:none">
+  <span class="eyebrow" id="dtEyebrow"></span>
+  <h2 class="display" id="dtTitle"></h2>
+  <div class="proj-details">
+    <details id="secCompetencies" style="display:none">
+      <summary><span id="coTitle"></span></summary>
+      <div class="grid g3 details-grid" id="coGrid"></div>
+    </details>
+    <details id="secAlignment" style="display:none">
+      <summary><span id="alTitle"></span></summary>
+      <p class="page-block" id="alPositioning"></p>
+      <div class="chips" id="alItems"></div>
+      <p class="case-disclosure" id="alNote"></p>
+      <h3 id="alRefsTitle"></h3>
+      <ul class="case-bullets is-compact" id="alRefs"></ul>
+    </details>
+    <details id="secBoundaries" style="display:none">
+      <summary><span id="bnTitle"></span></summary>
+      <ul class="case-bullets is-compact" id="bnList"></ul>
+    </details>
+    <details id="secLiterature" style="display:none">
+      <summary><span id="litTitle"></span></summary>
+      <ul class="case-bullets is-compact refs-list" id="litList"></ul>
+    </details>
+    <details id="secDisclosure" style="display:none">
+      <summary><span id="dsTitle"></span></summary>
+      <p class="page-block" id="dsText"></p>
+    </details>
+  </div>
 </section>
 
-<section class="reveal in" id="secDisclosure" style="display:none">
-  <span class="eyebrow" id="dsEyebrow"></span>
-  <h2 class="display" id="dsTitle"></h2>
-  <p class="case-disclosure" id="dsText"></p>
-</section>
-
-<section class="reveal in" id="secAlignment" style="display:none">
-  <span class="eyebrow" id="alEyebrow"></span>
-  <h2 class="display" id="alTitle"></h2>
-  <p class="lead page-block" id="alPositioning"></p>
-  <div class="chips" id="alItems"></div>
-  <p class="case-disclosure" id="alNote"></p>
-  <h3 id="alRefsTitle"></h3>
-  <ul class="case-bullets" id="alRefs"></ul>
-</section>
-
-<section class="reveal in" id="secLiterature" style="display:none">
-  <span class="eyebrow" id="litEyebrow"></span>
-  <h2 class="display" id="litTitle"></h2>
-  <ul class="case-bullets" id="litList"></ul>
-</section>
-
-<section class="reveal in" id="secRole" style="display:none">
-  <span class="eyebrow" id="roEyebrow"></span>
-  <h2 class="display" id="roTitle"></h2>
-  <ul class="role-list" id="roList"></ul>
-</section>
-
-<section class="reveal in" id="secCompetencies" style="display:none">
-  <span class="eyebrow" id="coEyebrow"></span>
-  <h2 class="display" id="coTitle"></h2>
-  <div class="grid g3" id="coGrid"></div>
-</section>
-
-<section class="reveal in" id="secOutputs" style="display:none">
-  <span class="eyebrow" id="ouEyebrow"></span>
-  <h2 class="display" id="ouTitle"></h2>
-  <ul class="case-bullets" id="ouList"></ul>
-</section>
-
-<section class="reveal in" id="secLessons" style="display:none">
-  <span class="eyebrow" id="leEyebrow"></span>
-  <h2 class="display" id="leTitle"></h2>
-  <p class="lead page-block" id="leText"></p>
-  <blockquote class="case-lesson" id="leQuote"></blockquote>
-</section>
-
-<section class="reveal in" id="secTags" style="display:none">
-  <span class="eyebrow" id="taEyebrow"></span>
-  <h2 class="display" id="taTitle"></h2>
-  <div class="chips tags-row" id="taList"></div>
+<section class="reveal in proj-sec" id="grpClosing" style="display:none">
+  <div id="secLessons" style="display:none">
+    <span class="eyebrow" id="leEyebrow"></span>
+    <h2 class="display" id="leTitle"></h2>
+    <p class="lead page-block" id="leText"></p>
+    <blockquote class="case-lesson" id="leQuote"></blockquote>
+  </div>
+  <div class="tags-block" id="secTags" style="display:none">
+    <span class="eyebrow" id="taEyebrow"></span>
+    <h3 class="tags-title" id="taTitle"></h3>
+    <div class="chips tags-row" id="taList"></div>
+  </div>
 </section>
 
 <section class="reveal in" id="projNotFound" style="display:none">
@@ -308,10 +321,17 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       methodology: "منهجية التطوير",
       fieldValidation: "التحقق الميداني",
       literature: "قراءات ومراجع ذات صلة",
-      exhibition: "المشاركة في المسابقة والمعرض",
+      exhibition: "محطات المشروع",
       exhibitionLink: "الموقع الرسمي للمسابقة",
       exhibitionEvidence: "فهرس الشواهد",
-      exhibitionMedal: "الميدالية الذهبية لمِتريفا في مسابقة ومعرض سيف 2026"
+      exhibitionMedal: "الميدالية الذهبية لمِتريفا في مسابقة ومعرض سيف 2026",
+      exhibitionCard: "بطاقة التأهل لنهائيات سيف 2026",
+      exhibitionCardAlt: "بطاقة سيف 2026: فخورين بتأهلك للنهائيات، باسم بندر عايض الأسمري عن مشروع مِتريفا، الرياض 24–26 نوفمبر 2026",
+      recognitionEyebrow: "التقدير",
+      details: "المرجعية والحدود",
+      detailsEyebrow: "للاستزادة",
+      bandHeaderAlt: "سيف: معرض ومسابقة الأمن والابتكار العالمية، أكاديمية طويق",
+      bandPartnersAlt: "الشركاء: وزارة التعليم (الشريك الاستراتيجي)، تحكم (الشريك المؤسس)، علم (الشريك الرئيسي)"
     } : {
       overview: "Overview",
       role: "My Role",
@@ -326,10 +346,17 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       methodology: "Development Approach",
       fieldValidation: "Field Validation",
       literature: "Related Literature",
-      exhibition: "Competition and exhibition participation",
+      exhibition: "Project milestones",
       exhibitionLink: "Official competition website",
       exhibitionEvidence: "Evidence index",
-      exhibitionMedal: "METRIVA's gold medal at SAIF 2026"
+      exhibitionMedal: "METRIVA's gold medal at SAIF 2026",
+      exhibitionCard: "SAIF 2026 finalist card",
+      exhibitionCardAlt: "SAIF 2026 card: Proud of you, finalist! Issued to Bandar Ayidh Alasmari for METRIVA, Riyadh, 24–26 November 2026",
+      recognitionEyebrow: "Recognition",
+      details: "References and scope",
+      detailsEyebrow: "Further detail",
+      bandHeaderAlt: "SAIF, Security & Innovation Fair, Tuwaiq Academy",
+      bandPartnersAlt: "Partners: Ministry of Education (strategic partner), Tahakom (founding partner), elm (main partner)"
     };
     const pickList = (obj, key)=>{
       const primary = obj?.[key + (isAr ? "_ar" : "_en")];
@@ -339,7 +366,21 @@ window.addEventListener("DOMContentLoaded", async ()=>{
     };
     const pickItemField = (item, key)=> item?.[key] ?? (item?.[key + "_ar"] || item?.[key + "_en"] || "");
 
-    const extendedSectionIds = ["secOverview","secExhibition","secChallenge","secSolution","secMethodology","secFieldValidation","secBoundaries","secDisclosure","secAlignment","secLiterature","secRole","secCompetencies","secOutputs","secLessons","secTags"];
+    const extendedSectionIds = ["secOverview","secExhibition","secChallenge","secSolution","secMethodology","secFieldValidation","secBoundaries","secDisclosure","secAlignment","secLiterature","secRole","secCompetencies","secOutputs","secLessons","secTags","grpProblem","grpMethod","grpRole","grpDetails","grpClosing"];
+
+    // Organiser and partners band (optional | sits at the top of the hero)
+    const bandHeader = ((caseData && caseData.exhibition_header_image) || "").trim();
+    const bandPartners = ((caseData && caseData.exhibition_partners_image) || "").trim();
+    const hasBand = !!(bandHeader || bandPartners);
+    const band = document.getElementById("projBand");
+    const bandHeaderImg = document.getElementById("projBandHeader");
+    const bandPartnersImg = document.getElementById("projBandPartners");
+    [[bandHeaderImg, bandHeader, extLabels.bandHeaderAlt],[bandPartnersImg, bandPartners, extLabels.bandPartnersAlt]].forEach(([img, src, alt])=>{
+      if(src){ img.src = src; img.alt = alt; img.style.display = ""; }
+      else{ img.removeAttribute("src"); img.alt = ""; img.style.display = "none"; }
+    });
+    band.style.display = hasBand ? "" : "none";
+    hero.classList.toggle("has-band", hasBand);
 
     if(!caseData){
       caseStudy.style.display = "none";
@@ -373,7 +414,9 @@ window.addEventListener("DOMContentLoaded", async ()=>{
     const exhibitionEvidenceUrl = (caseData.exhibition_evidence_url || "").trim();
     const exhibitionMedal = (caseData.exhibition_medal_image || "").trim();
     const exhibitionPoster = (caseData.exhibition_poster || "").trim();
-    const hasExhibition = !!(exhibitionText || exhibitionLogoDark || exhibitionLogoLight || exhibitionPoster || exhibitionEvidenceUrl || exhibitionMedal);
+    const exhibitionCard = (caseData.exhibition_card_image || "").trim();
+    const exhibitionMilestones = pickList(caseData, "exhibition_milestones");
+    const hasExhibition = !!(exhibitionText || exhibitionLogoDark || exhibitionLogoLight || exhibitionPoster || exhibitionEvidenceUrl || exhibitionMedal || exhibitionCard || exhibitionMilestones.length);
 
     const isExtended = !!(overviewText || challengeIntro || challengeClosing || challengeItems.length || solutionItems.length || methodologyText || fieldValidationText || roleItems.length || competencies.length || outputItems.length || keyTakeaway || tags.length || alignmentPositioning || alignmentItems.length || alignmentNote || alignmentRefs.length || literatureItems.length || hasExhibition);
 
@@ -384,23 +427,32 @@ window.addEventListener("DOMContentLoaded", async ()=>{
         const section = document.getElementById(id);
         if(!hasContent){ section.style.display = "none"; return; }
         section.style.display = "";
-        document.getElementById(eyebrowId).textContent = eyebrowText;
+        const eyebrowEl = eyebrowId && document.getElementById(eyebrowId);
+        if(eyebrowEl){
+          eyebrowEl.textContent = eyebrowText;
+          eyebrowEl.style.display = eyebrowText ? "" : "none";
+        }
         document.getElementById(titleId).textContent = titleText;
       };
 
       // Overview
       setSection("secOverview","ovEyebrow","ovTitle", labels.eyebrow, extLabels.overview, !!overviewText);
       document.getElementById("ovText").textContent = overviewText;
+      // The key takeaway doubles as the project's statement of intent, shown right after the overview.
+      const ovQuote = document.getElementById("ovQuote");
+      const takeawayInOverview = !!(overviewText && keyTakeaway);
+      ovQuote.textContent = takeawayInOverview ? keyTakeaway : "";
+      ovQuote.style.display = takeawayInOverview ? "" : "none";
 
       // Competition qualification (optional | poster stays hidden until a file is set)
-      setSection("secExhibition","exEyebrow","exTitle", labels.eyebrow, extLabels.exhibition, hasExhibition);
+      setSection("secExhibition","exEyebrow","exTitle", extLabels.recognitionEyebrow, extLabels.exhibition, hasExhibition);
       const exText = document.getElementById("exText");
       exText.textContent = exhibitionText;
       exText.style.display = exhibitionText ? "" : "none";
       const logoAlt = isAr ? "شعار مسابقة ومعرض سيف" : "SAIF logo";
       const exLogoDark = document.getElementById("exLogoDark");
       const exLogoLight = document.getElementById("exLogoLight");
-      if(exhibitionLogoDark){
+      if(exhibitionLogoDark && !hasBand){
         exLogoDark.src = exhibitionLogoDark;
         exLogoDark.alt = logoAlt;
         exLogoDark.style.display = "";
@@ -409,7 +461,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
         exLogoDark.alt = "";
         exLogoDark.style.display = "none";
       }
-      if(exhibitionLogoLight){
+      if(exhibitionLogoLight && !hasBand){
         exLogoLight.src = exhibitionLogoLight;
         exLogoLight.alt = logoAlt;
         exLogoLight.style.display = "";
@@ -452,6 +504,39 @@ window.addEventListener("DOMContentLoaded", async ()=>{
         exMedalImg.alt = "";
         exMedal.style.display = "none";
       }
+      const exCard = document.getElementById("exCard");
+      const exCardImg = document.getElementById("exCardImg");
+      if(exhibitionCard){
+        exCardImg.src = exhibitionCard;
+        exCardImg.alt = extLabels.exhibitionCardAlt;
+        document.getElementById("exCardCaption").textContent = extLabels.exhibitionCard;
+        exCard.style.display = "";
+      }else{
+        exCardImg.removeAttribute("src");
+        exCardImg.alt = "";
+        exCard.style.display = "none";
+      }
+      const exMilestones = document.getElementById("exMilestones");
+      exMilestones.innerHTML = "";
+      exhibitionMilestones.forEach(m=>{
+        const text = (m && (m.text || m.item)) || (typeof m === "string" ? m : "");
+        if(!text) return;
+        const li = document.createElement("li");
+        if(m.date){
+          const t = document.createElement("span");
+          t.className = "milestone-date";
+          t.textContent = m.date;
+          li.appendChild(t);
+        }
+        const body = document.createElement("span");
+        body.className = "milestone-text";
+        body.textContent = text;
+        li.appendChild(body);
+        exMilestones.appendChild(li);
+      });
+      exMilestones.style.display = exMilestones.children.length ? "" : "none";
+      document.getElementById("secExhibition").classList.toggle("has-media", !!(exhibitionMedal || exhibitionCard));
+      document.querySelector("#secExhibition .recognition-media").classList.toggle("is-single", !(exhibitionMedal && exhibitionCard));
       const exPosterLink = document.getElementById("exPosterLink");
       const exPoster = document.getElementById("exPoster");
       if(exhibitionPoster){
@@ -467,7 +552,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       }
 
       // Challenge
-      setSection("secChallenge","chEyebrow","chTitle", labels.eyebrow, labels.challenge, !!(challengeIntro || challengeClosing || challengeItems.length));
+      setSection("secChallenge","chEyebrow","chTitle", "", labels.challenge, !!(challengeIntro || challengeClosing || challengeItems.length));
       const chIntroEl = document.getElementById("chIntro");
       chIntroEl.textContent = challengeIntro;
       chIntroEl.style.display = challengeIntro ? "" : "none";
@@ -484,7 +569,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       chClosingEl.style.display = challengeClosing ? "" : "none";
 
       // Solution
-      setSection("secSolution","soEyebrow","soTitle", labels.eyebrow, labels.solution, solutionItems.length>0);
+      setSection("secSolution","soEyebrow","soTitle", "", labels.solution, solutionItems.length>0);
       const soList = document.getElementById("soList");
       soList.innerHTML = "";
       solutionItems.forEach(text=>{
@@ -494,15 +579,15 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       });
 
       // Development approach (optional | only when the project defines it)
-      setSection("secMethodology","meEyebrow","meTitle", labels.eyebrow, extLabels.methodology, !!methodologyText);
+      setSection("secMethodology","meEyebrow","meTitle", "", extLabels.methodology, !!methodologyText);
       document.getElementById("meText").textContent = methodologyText;
 
       // Field validation (optional | only when the project defines it)
-      setSection("secFieldValidation","fvEyebrow","fvTitle", labels.eyebrow, extLabels.fieldValidation, !!fieldValidationText);
+      setSection("secFieldValidation","fvEyebrow","fvTitle", "", extLabels.fieldValidation, !!fieldValidationText);
       document.getElementById("fvText").textContent = fieldValidationText;
 
       // System boundaries (optional | only when the project defines them)
-      setSection("secBoundaries","bnEyebrow","bnTitle", labels.eyebrow, extLabels.boundaries, boundariesItems.length>0);
+      setSection("secBoundaries",null,"bnTitle", "", extLabels.boundaries, boundariesItems.length>0);
       const bnList = document.getElementById("bnList");
       bnList.innerHTML = "";
       boundariesItems.forEach(text=>{
@@ -512,12 +597,12 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       });
 
       // Development tools disclosure (optional | only when the project defines it)
-      setSection("secDisclosure","dsEyebrow","dsTitle", labels.eyebrow, extLabels.disclosure, !!disclosureText);
+      setSection("secDisclosure",null,"dsTitle", "", extLabels.disclosure, !!disclosureText);
       document.getElementById("dsText").textContent = disclosureText;
 
       // Regulatory alignment (optional | only when the project defines it)
       const hasAlignment = !!(alignmentPositioning || alignmentItems.length || alignmentNote || alignmentRefs.length);
-      setSection("secAlignment","alEyebrow","alTitle", labels.eyebrow, extLabels.alignment, hasAlignment);
+      setSection("secAlignment",null,"alTitle", "", extLabels.alignment, hasAlignment);
       const alPositioning = document.getElementById("alPositioning");
       alPositioning.textContent = alignmentPositioning;
       alPositioning.style.display = alignmentPositioning ? "" : "none";
@@ -552,7 +637,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       alRefs.style.display = alignmentRefs.length ? "" : "none";
 
       // Related literature (optional | same citation text in both languages)
-      setSection("secLiterature","litEyebrow","litTitle", labels.eyebrow, extLabels.literature, literatureItems.length>0);
+      setSection("secLiterature",null,"litTitle", "", extLabels.literature, literatureItems.length>0);
       const litList = document.getElementById("litList");
       litList.innerHTML = "";
       literatureItems.forEach(text=>{
@@ -562,7 +647,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       });
 
       // Role (first person)
-      setSection("secRole","roEyebrow","roTitle", labels.eyebrow, extLabels.role, roleItems.length>0);
+      setSection("secRole","roEyebrow","roTitle", "", extLabels.role, roleItems.length>0);
       const roList = document.getElementById("roList");
       roList.innerHTML = "";
       roleItems.forEach(text=>{
@@ -572,7 +657,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       });
 
       // Competencies
-      setSection("secCompetencies","coEyebrow","coTitle", labels.eyebrow, extLabels.competencies, competencies.length>0);
+      setSection("secCompetencies",null,"coTitle", "", extLabels.competencies, competencies.length>0);
       const coGrid = document.getElementById("coGrid");
       coGrid.innerHTML = "";
       competencies.forEach(item=>{
@@ -587,7 +672,7 @@ window.addEventListener("DOMContentLoaded", async ()=>{
       });
 
       // Key outputs
-      setSection("secOutputs","ouEyebrow","ouTitle", labels.eyebrow, extLabels.outputs, outputItems.length>0);
+      setSection("secOutputs","ouEyebrow","ouTitle", "", extLabels.outputs, outputItems.length>0);
       const ouList = document.getElementById("ouList");
       ouList.innerHTML = "";
       outputItems.forEach(text=>{
@@ -598,16 +683,16 @@ window.addEventListener("DOMContentLoaded", async ()=>{
 
       // Lessons learned
       const lessonText = pick(caseData, "lesson");
-      setSection("secLessons","leEyebrow","leTitle", labels.eyebrow, extLabels.lessons, !!(lessonText || keyTakeaway));
+      setSection("secLessons","leEyebrow","leTitle", labels.eyebrow, extLabels.lessons, !!(lessonText || (keyTakeaway && !takeawayInOverview)));
       const leTextEl = document.getElementById("leText");
       leTextEl.textContent = lessonText;
       leTextEl.style.display = lessonText ? "" : "none";
       const leQuoteEl = document.getElementById("leQuote");
-      leQuoteEl.textContent = keyTakeaway;
-      leQuoteEl.style.display = keyTakeaway ? "" : "none";
+      leQuoteEl.textContent = takeawayInOverview ? "" : keyTakeaway;
+      leQuoteEl.style.display = (keyTakeaway && !takeawayInOverview) ? "" : "none";
 
       // Tags
-      setSection("secTags","taEyebrow","taTitle", labels.eyebrow, extLabels.tags, tags.length>0);
+      setSection("secTags","taEyebrow","taTitle", "", extLabels.tags, tags.length>0);
       const taList = document.getElementById("taList");
       taList.innerHTML = "";
       tags.forEach(text=>{
@@ -616,6 +701,24 @@ window.addEventListener("DOMContentLoaded", async ()=>{
         span.textContent = text;
         taList.appendChild(span);
       });
+
+      // Grouped sections: show a wrapper only when at least one of its parts has content.
+      const groups = {
+        grpProblem: ["secChallenge","secSolution"],
+        grpMethod: ["secMethodology","secFieldValidation"],
+        grpRole: ["secRole","secOutputs"],
+        grpDetails: ["secCompetencies","secAlignment","secBoundaries","secLiterature","secDisclosure"],
+        grpClosing: ["secLessons","secTags"]
+      };
+      Object.entries(groups).forEach(([gid, parts])=>{
+        const visible = parts.filter(id=> document.getElementById(id).style.display !== "none");
+        const group = document.getElementById(gid);
+        group.style.display = visible.length ? "" : "none";
+        group.classList.toggle("is-single", visible.length === 1);
+      });
+      const dtEyebrow = document.getElementById("dtEyebrow");
+      dtEyebrow.textContent = extLabels.detailsEyebrow;
+      document.getElementById("dtTitle").textContent = extLabels.details;
 
       return;
     }
